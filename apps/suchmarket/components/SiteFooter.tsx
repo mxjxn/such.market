@@ -17,8 +17,8 @@ export function SiteFooter() {
         <div>
           <p className="sm-wordmark text-2xl text-white">such.market</p>
           <p className="mt-1 max-w-md text-sm text-white/85 leading-relaxed">
-            NFT AMM pools on Base — the sales home for the cryptoart ecosystem. Studio launches
-            contracts; social embeds the market; auctions arrive here next.
+            Pools, auctions, and fixed-price asks for the cryptoart ecosystem. Studio launches
+            contracts; social embeds the market; such.market settles the trade.
           </p>
         </div>
         <div className="flex flex-wrap gap-4 text-sm text-white/90">

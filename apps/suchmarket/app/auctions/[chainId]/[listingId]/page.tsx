@@ -61,7 +61,11 @@ export default async function AuctionDetailPage({
               {isAuction ? (
                 <AuctionBidPanel chainId={chainId} listingId={listingId} listing={auction.listing} />
               ) : (
-                <FixedPriceListingPanel listing={auction.listing} />
+                <FixedPriceListingPanel
+                  chainId={chainId}
+                  listingId={listingId}
+                  listing={auction.listing}
+                />
               )}
             </div>
           </div>
