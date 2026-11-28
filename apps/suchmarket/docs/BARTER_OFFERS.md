@@ -30,7 +30,7 @@ Orders are **EIP-712 signed** and fulfilled on-chain via Seaport; such.market ho
 | 10 | **Nav label:** **Barter** (not “Trade” / not “Barter offers” in the tab). |
 | 11 | **NFT verification:** **Studio mints → auto-verified** (`studio_auto`). **Manually curated** allowlist (`admin_curated`). **Everyone else** may still offer (unverified badge); apply via **`/verify-collection`** stub form → queued for admin review (`application`). Default feeds hide unverified except profile/followers + toggle. **No refundable deposit.** |
 | 12 | **Moderation SLA:** Flagged barter offers (`barter_reports`) **reviewed within 24 hours** (admin hide/delist; on-chain cancel when policy requires). |
-| 13 | **Launch scope:** **Barter is post-launch.** Day one is pools + marketplace auctions/fixed-price (see [ROADMAP.md](./ROADMAP.md) §Day-one launch scope). Listing UX: studio (cryptoart-studio repo) + such.market **`/sell`** on the same contract — not barter. |
+| 13 | **Launch scope:** **Barter ships with such.market phase two** (after social + studio day one). Build order: marketplace sell/buy polish → barter → embeds (see [ROADMAP.md](./ROADMAP.md)). Studio + such.market **`/sell`** share the auction-house contract; barter is Seaport, separate settlement. |
 
 ---
 

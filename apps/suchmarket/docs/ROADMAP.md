@@ -1,21 +1,28 @@
 # such.market roadmap
 
-Marketplace surface: **LSSVM pools**, **auctions**, and **fixed-price** listings on the shared marketplace contract. Minting and collection launches stay in **cryptoart.studio**.
+Marketplace surface: **LSSVM pools**, **auctions**, **fixed-price**, and (before such.market launch) **barter** on Seaport. Minting and collection launches stay in **cryptoart.studio**.
 
-## Day-one launch scope (Max)
+## Launch phasing
 
-| In scope at launch | Out of scope (post-launch) |
-| --- | --- |
-| **LSSVM pools** (such.market) | **Barter** / Seaport bundle trading — see [BARTER_OFFERS.md](./BARTER_OFFERS.md) |
-| **Auctions** + **fixed-price** listings on the **already-deployed auction house / marketplace contract** | such.market as the primary marketing entry point |
-| **Browse / trade / pool** UX in such.market + embeds | Full barter order book, conduit, compliance phases |
+| Phase | Products | Role |
+| --- | --- | --- |
+| **Day one** | **cryptoart.social** + **cryptoart.studio** | Public front door + creator/mint/list tooling |
+| **Phase two** | **such.market** | Full market — ship at **“such market wow”** (not a thin MVP) |
 
-**Go-to-market:** Launch is led by **cryptoart.studio** and **cryptoart.social**. **such.market** stays **low-profile** behind those tools at first (embeds, deep links, power-user surface — not the main public front door).
+**Go-to-market:** Social and studio lead day one. **such.market** stays behind them until the product is complete: pools, auction-house listings (sell + buy), embeds, multi-chain wiring, and **barter** per [BARTER_OFFERS.md](./BARTER_OFFERS.md). It is not the primary marketing entry point on day one; when it launches, it should feel finished.
 
-**Listing flows (two surfaces, one contract):**
+### such.market wow — build order (agent-owned unless noted)
+
+1. **Marketplace completeness** — `/sell` polish, fixed-price **buy**, auction bid UX, home/empty states that match reality (not “coming soon” stubs).
+2. **Indexer / browse** — production Postgres + cron (**Max**); auction discovery without RPC-only fallbacks.
+3. **Barter (Seaport 1.6)** — order book, sign/fulfill UI, fees, verification — design in BARTER_OFFERS; **Max** deploys `BarterFeeConfig` + conduit when needed.
+4. **Embeds + deep links** — cryptoart.social / studio → pools, auctions, barter.
+5. **Ethereum LSSVM** — **Max** deploys; agent wires addresses + polish (ERC-20 pools, royalties UX).
+
+**Listing flows (two surfaces, one auction-house contract):**
 
 1. **Studio (cryptoart-studio repo)** — creators list **directly onto the marketplace contract** from studio workflows (mints, launches) **without visiting such.market**. Document the dependency here only; implementation is not in this repo.
-2. **such.market Sell (`/sell`)** — any holder can list **auction** or **fixed-price** on the **same marketplace contract**. Stub at `/sell` today; full wallet → NFT picker → `createListing` UX is a **roadmap item for this repo** (below).
+2. **such.market Sell (`/sell`)** — any holder can list **auction** or **fixed-price** on the **same marketplace contract** (wallet → NFT picker → `createListing`).
 
 **Create listing CTAs** in the app point at **`/sell`** (not studio deep-links). **Create pool** remains **`/create`**.
 
@@ -107,13 +114,15 @@ Agents do **not** run broadcast or touch `.env*` files.
    - [ ] Point production at sudoswap canonical factory `0xA020…` / router `0x090C…`
    - [ ] Commit private keys or `.env.local`
 
-## Remaining — such.market Sell flow
+## Remaining — marketplace sell / buy
 
 | Step | Owner |
 | --- | --- |
-| **`/sell` UX** — auction + fixed-price on marketplace contract (same ABI as studio; any owned NFT) | Agent |
-| Wire to marketplace `createListing` + validation (chain, royalties hints) | Agent |
-| Link from home “Create listing” and legacy `/create/auction`, `/create/fixed-price` | **Done** (stub + redirects) |
+| **`/sell` UX** — auction + fixed-price on marketplace contract (same ABI as studio; any owned NFT) | **Done** (iterate polish) |
+| Wire to marketplace `createListing` + validation | **Done** |
+| Link from home “Create listing” and legacy `/create/auction`, `/create/fixed-price` | **Done** |
+| Fixed-price **buy** on listing detail (`bid` with ask) | **Done** (ETH; ERC-20 approval next) |
+| Royalties / readiness hints on sell | Agent |
 
 ## Remaining — Sepolia beta
 
@@ -145,14 +154,14 @@ The legacy **cryptoart-studio** monorepo still bundles **studio** (creator/aucti
 
 Studio and cryptoart.social stay separate git homes once split; they depend on published/shared packages rather than a single turbo root.
 
-## Barter offers (post-launch)
+## Barter offers (before such.market launch)
 
-Peer **bundle-for-bundle** trading on **Seaport 1.6** (nav: **Barter**). Post–Sepolia/mainnet LSSVM + auction polish. Design: **[BARTER_OFFERS.md](./BARTER_OFFERS.md)** (gradual rollout; Phase 1 NFT/token bundles; compliance & anti-spam).
+Peer **bundle-for-bundle** trading on **Seaport 1.6** (nav: **Barter**). In scope for **phase-two such.market wow** — after marketplace buy/sell polish, before such.market public launch. Design: **[BARTER_OFFERS.md](./BARTER_OFFERS.md)** (gradual rollout; Phase 1 NFT/token bundles; compliance & anti-spam).
 
 | Step | Owner |
 | --- | --- |
 | **`BarterFeeConfig` + conduit deploy** (deployer owner → multisig via `Ownable2Step`) | **Max** |
-| Implementation phases 1–4 | Agent (after launch) |
+| Implementation phases 1–4 | Agent |
 
 ## Remaining — mainnet
 

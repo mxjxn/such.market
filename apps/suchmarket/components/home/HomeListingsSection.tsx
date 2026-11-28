@@ -100,13 +100,19 @@ export function HomeListingsSection({ preview }: { preview: boolean }) {
           <div className="sm-card p-5 md:p-6">
             {auctions.length === 0 ? (
               <div className="py-8 text-center">
-                <p className="sm-heading text-xl text-ink">Auctions coming soon</p>
+                <p className="sm-heading text-xl text-ink">No live lots yet</p>
                 <p className="mt-2 text-sm text-mute max-w-sm mx-auto leading-relaxed">
-                  English auctions will list here beside pools. Browse the stub page for updates.
+                  Timed auctions and fixed-price asks show here once listed. Create one from Sell, or
+                  browse the auction house.
                 </p>
-                <Link href="/auctions" className="sm-btn-secondary inline-flex mt-6">
-                  View all auctions
-                </Link>
+                <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+                  <Link href="/sell" className="sm-btn-primary inline-flex">
+                    Sell
+                  </Link>
+                  <Link href="/auctions" className="sm-btn-secondary inline-flex">
+                    Browse auctions
+                  </Link>
+                </div>
                 {!preview && (
                   <p className="mt-4">
                     <Link href="/?preview=1" className="text-xs text-soft hover:text-mute sm-play">

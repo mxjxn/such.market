@@ -35,7 +35,7 @@ Pool discovery uses **factory event logs via RPC** (`lib/indexer.ts`, `/api/pool
 | `/create` | Create pool (trader path) |
 | `/my-pools` | Manage / deposit / params |
 | `/auctions` | Live auction browse (indexer in production) |
-| `/sell` | Sell flow stub — auction + fixed-price on marketplace contract |
+| `/sell` | List auction or fixed-price on the shared marketplace contract |
 | `/embed/pool/...` | Social embed card |
 | `/embed/collection/...` | Collection liquidity card |
 | `/buy/...` | Redirect → `/pool/...` (trade shorthand) |
